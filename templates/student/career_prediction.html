@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}AI Career Prediction — CareerAI{% endblock %}
+
+{% block content %}
+<div class="space-y-8 max-w-4xl">
+  
+  <!-- Header -->
+  <div class="flex items-center justify-between">
+    <div>
+      <h1 class="text-3xl font-extrabold text-white font-heading">AI Career Prediction</h1>
+      <p class="text-slate-400 text-sm mt-1">Multi-model Voting Classifier ensemble forecasting your ideal tech career trajectory.</p>
+    </div>
+    <span id="selected-skills-count" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+      0 Selected
+    </span>
+  </div>
+
+  <div class="glass-panel p-8 space-y-6">
+    <div>
+      <h3 class="text-lg font-bold text-white font-heading mb-1">Select Active Competencies</h3>
+      <p class="text-xs text-slate-400">Click to select skills to feed into the prediction models.</p>
+    </div>
+
+    <!-- Skills Selector Matrix -->
+    <div id="career-skills-selector" class="flex flex-wrap gap-2 max-h-60 overflow-y-auto p-4 bg-slate-900/50 rounded-xl border border-slate-800"></div>
+
+    <!-- CGPA Input -->
+    <div class="max-w-xs">
+      <label class="block text-xs font-semibold text-slate-300 mb-1.5">Current CGPA (0.0 - 10.0)</label>
+      <input type="number" id="career-input-cgpa" step="0.1" min="0" max="10" value="{{ user.cgpa or 8.0 }}" class="input-glass">
+    </div>
+
+    <button id="btn-run-career" onclick="runCareerPrediction()" class="btn-primary-gradient px-8 py-3.5 text-sm font-bold">
+      <span>Predict Ideal Career Role</span>
+      <i class="fa-solid fa-wand-magic-sparkles text-xs"></i>
+    </button>
+  </div>
+
+  <!-- Prediction Result & Probability Chart -->
+  <div id="career-result-card" class="glass-panel p-8 bg-gradient-to-r from-indigo-950/60 via-purple-950/40 to-slate-900 border border-indigo-500/40 hidden space-y-6">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-6 border-b border-indigo-500/20">
+      <div>
+        <span class="text-xs uppercase tracking-wider font-bold text-indigo-400">Predicted Career Role</span>
+        <h3 id="career-result-role" class="text-3xl font-extrabold text-white font-heading mt-1">Role</h3>
+        <p class="text-slate-300 text-sm mt-1">Calculated via soft-voting ensemble across Random Forest, Logistic Regression, and Neural MLP.</p>
+      </div>
+      <a href="/student/recommendations" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition-all shadow-lg shadow-indigo-500/30 whitespace-nowrap">
+        View Missing Skills for this Role →
+      </a>
+    </div>
+
+    <!-- Model Confidence Profile Chart (Chart.js) -->
+    <div>
+      <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Model Confidence Profile Across Tech Domains</h4>
+      <div class="h-64 w-full relative">
+        <canvas id="career-confidence-chart"></canvas>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const skills = {{ (user.skills or [])|tojson }};
+    state.selectedCareerSkills = new Set(skills);
+    renderSkillChips();
+    updateSelectedSkillBadges();
+  });
+</script>
+{% endblock %}

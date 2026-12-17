@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard — CareerAI{% endblock %}
+
+{% block content %}
+<div class="space-y-8">
+  
+  <!-- Header Title -->
+  <div class="flex items-center justify-between">
+    <div>
+      <h1 class="text-3xl font-extrabold text-white font-heading">Student Dashboard</h1>
+      <p class="text-slate-400 text-sm mt-1">Overview of academic standing, skills portfolio, and verified job opportunities.</p>
+    </div>
+    <a href="/student/career-prediction" class="btn-primary-gradient px-5 py-2.5 text-xs font-bold">
+      <i class="fa-solid fa-wand-magic-sparkles"></i> Predict Career
+    </a>
+  </div>
+
+  <!-- Metric Cards -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    <div class="glass-panel p-5">
+      <div class="text-xs text-slate-400 font-semibold mb-1">Cumulative CGPA</div>
+      <div class="text-3xl font-extrabold text-white font-heading">{{ user.cgpa or 8.0 }}</div>
+      <div class="text-[11px] text-blue-400 mt-2"><i class="fa-solid fa-arrow-trend-up"></i> Academic Score</div>
+    </div>
+    <div class="glass-panel p-5">
+      <div class="text-xs text-slate-400 font-semibold mb-1">Attendance Rate</div>
+      <div class="text-3xl font-extrabold text-emerald-400 font-heading">{{ user.attendance or 85 }}%</div>
+      <div class="text-[11px] text-emerald-400 mt-2"><i class="fa-solid fa-check-double"></i> Healthy Threshold</div>
+    </div>
+    <div class="glass-panel p-5">
+      <div class="text-xs text-slate-400 font-semibold mb-1">Registered Skills</div>
+      <div class="text-3xl font-extrabold text-purple-400 font-heading">{{ (user.skills or [])|length }}</div>
+      <div class="text-[11px] text-purple-400 mt-2">Active Technical Competencies</div>
+    </div>
+    <div class="glass-panel p-5">
+      <div class="text-xs text-slate-400 font-semibold mb-1">Student ID</div>
+      <div class="text-2xl font-bold text-indigo-300 font-heading">#{{ user.student_id or 1 }}</div>
+      <div class="text-[11px] text-indigo-400 mt-2">Enrolled & Verified</div>
+    </div>
+  </div>
+
+  <!-- Hero Feature Card -->
+  <div class="glass-panel p-8 bg-gradient-to-r from-blue-900/30 via-indigo-900/20 to-purple-900/30 border border-blue-500/20 flex flex-col md:flex-row items-center justify-between gap-6">
+    <div class="space-y-2">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/20 text-blue-300 border border-blue-500/30">
+        ⚡ AI Voting Ensemble
+      </div>
+      <h2 class="text-2xl font-bold text-white font-heading">Forecast your ideal career role with Machine Learning</h2>
+      <p class="text-slate-300 text-sm max-w-xl">
+        Combine Random Forest, Logistic Regression, and Multi-Layer Perceptron neural models to classify your career path.
+      </p>
+    </div>
+    <a href="/student/career-prediction" class="btn-primary-gradient whitespace-nowrap px-6 py-3 text-sm">
+      <span>Launch Career Predictor</span>
+      <i class="fa-solid fa-arrow-right text-xs"></i>
+    </a>
+  </div>
+
+  <!-- Verified Job Matches (pages/6_Student_Dashboard.py) -->
+  <div class="glass-panel p-8">
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <h2 class="text-2xl font-bold text-white font-heading">Verified Job Matches</h2>
+        <p class="text-slate-400 text-sm">Openings matched against your registered skills and minimum CGPA threshold.</p>
+      </div>
+      <button onclick="loadJobMatches()" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all flex items-center gap-1.5">
+        <i class="fa-solid fa-arrows-rotate"></i> Refresh Openings
+      </button>
+    </div>
+
+    <div id="jobs-match-container" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div class="p-8 text-center text-slate-400 col-span-2">
+        <i class="fa-solid fa-circle-notch fa-spin text-xl mb-2"></i>
+        <p>Loading matching openings...</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    loadJobMatches();
+  });
+</script>
+{% endblock %}

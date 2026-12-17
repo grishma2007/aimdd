@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}CareerAI{% endblock %}</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+            body: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Canvas Confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <!-- Custom Dribbble Stylesheet -->
+  <link rel="stylesheet" href="/static/css/style.css">
+  
+  <style>
+    /* Streamlit-Style Sleek Sidebar Layout */
+    .app-layout {
+      display: flex;
+      min-height: 100vh;
+      position: relative;
+      z-index: 10;
+    }
+
+    .app-sidebar {
+      width: 275px;
+      min-width: 275px;
+      background: rgba(10, 15, 29, 0.85);
+      backdrop-filter: blur(24px);
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 1.5rem 1.2rem;
+      z-index: 40;
+    }
+
+    .app-main-content {
+      flex: 1;
+      min-width: 0;
+      padding: 2.2rem 2.8rem;
+      max-width: 1400px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .sidebar-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.8rem 1.1rem;
+      border-radius: 14px;
+      color: #94a3b8;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      margin-bottom: 0.35rem;
+      text-decoration: none;
+    }
+
+    .sidebar-nav-item:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: #ffffff;
+      transform: translateX(3px);
+    }
+
+    .sidebar-nav-item.active {
+      background: rgba(99, 102, 241, 0.16);
+      color: #a5b4fc;
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      font-weight: 600;
+      box-shadow: 0 4px 15px -3px rgba(99, 102, 241, 0.25);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Light Blobs -->
+  <div class="ambient-orb ambient-orb-1"></div>
+  <div class="ambient-orb ambient-orb-2"></div>
+  <div class="ambient-orb ambient-orb-3"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container"></div>
+
+  <div class="app-layout">
+    
+    <!-- LEFT SIDEBAR (STREAMLIT NAVIGATION STYLE) -->
+    <aside class="app-sidebar">
+      <div>
+        
+        <!-- Brand Header -->
+        <a href="/" class="flex items-center gap-3 mb-6 px-2 text-decoration-none">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-purple-600 flex items-center justify-center text-white shadow-lg shadow-indigo-500/30 text-xl">
+            🎓
+          </div>
+          <div>
+            <div class="font-extrabold text-white text-lg font-heading tracking-tight leading-none">CareerAI</div>
+            <div class="text-[10px] text-indigo-400 font-bold uppercase tracking-wider mt-1">Platform Console</div>
+          </div>
+        </a>
+
+        <!-- User Profile Card -->
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-3.5 mb-6">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl {% if role == 'Student' %}bg-blue-500/20 text-blue-300 border border-blue-500/30{% else %}bg-emerald-500/20 text-emerald-300 border border-emerald-500/30{% endif %} flex items-center justify-center font-bold text-base">
+              {% if role == 'Student' %}🎓{% else %}💼{% endif %}
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-bold text-slate-100 truncate">{{ user.name or user.full_name or user.recruiter_name or 'User' }}</div>
+              <div class="text-[11px] text-slate-400 truncate">{{ user.email }}</div>
+            </div>
+          </div>
+          <div class="mt-2.5 pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-[11px]">
+            <span class="font-semibold text-slate-400">{{ role }} Account</span>
+            {% if role == 'Student' %}
+              <span class="font-bold text-blue-400 bg-blue-500/10 px-2 py-0.5 rounded">CGPA: {{ user.cgpa or 8.0 }}</span>
+            {% else %}
+              <span class="font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded truncate max-w-[120px]">{{ user.company or 'Tech Corp' }}</span>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- NAVIGATION LINKS -->
+        <nav class="space-y-1">
+          {% if role == 'Student' %}
+            <a href="/student/dashboard" class="sidebar-nav-item {% if active_page == 'dashboard' %}active{% endif %}">
+              <i class="fa-solid fa-chart-pie w-5 text-center text-sm"></i>
+              <span>Dashboard</span>
+            </a>
+            <a href="/student/profile" class="sidebar-nav-item {% if active_page == 'profile' %}active{% endif %}">
+              <i class="fa-solid fa-user-graduate w-5 text-center text-sm"></i>
+              <span>Student Profile</span>
+            </a>
+            <a href="/student/career-prediction" class="sidebar-nav-item {% if active_page == 'career' %}active{% endif %}">
+              <i class="fa-solid fa-wand-magic-sparkles w-5 text-center text-sm"></i>
+              <span>Career Prediction</span>
+            </a>
+            <a href="/student/academic-risk" class="sidebar-nav-item {% if active_page == 'risk' %}active{% endif %}">
+              <i class="fa-solid fa-shield-halved w-5 text-center text-sm"></i>
+              <span>Academic Risk</span>
+            </a>
+            <a href="/student/recommendations" class="sidebar-nav-item {% if active_page == 'recommendations' %}active{% endif %}">
+              <i class="fa-solid fa-lightbulb w-5 text-center text-sm"></i>
+              <span>Recommendations</span>
+            </a>
+          {% else %}
+            <a href="/recruiter/dashboard" class="sidebar-nav-item {% if active_page == 'dashboard' %}active{% endif %}">
+              <i class="fa-solid fa-chart-line w-5 text-center text-sm"></i>
+              <span>Dashboard</span>
+            </a>
+            <a href="/recruiter/profile" class="sidebar-nav-item {% if active_page == 'profile' %}active{% endif %}">
+              <i class="fa-solid fa-building w-5 text-center text-sm"></i>
+              <span>Company Profile</span>
+            </a>
+            <a href="/recruiter/post-job" class="sidebar-nav-item {% if active_page == 'post_job' %}active{% endif %}">
+              <i class="fa-solid fa-file-circle-plus w-5 text-center text-sm"></i>
+              <span>Post Job</span>
+            </a>
+            <a href="/recruiter/candidate-ranking" class="sidebar-nav-item {% if active_page == 'candidate_ranking' %}active{% endif %}">
+              <i class="fa-solid fa-trophy w-5 text-center text-sm"></i>
+              <span>Candidate Ranking</span>
+            </a>
+          {% endif %}
+        </nav>
+
+      </div>
+
+      <!-- Logout Button at Sidebar Bottom -->
+      <div class="pt-4 border-t border-slate-800">
+        <a href="/logout" class="sidebar-nav-item text-rose-400 hover:bg-rose-500/10 hover:text-rose-300">
+          <i class="fa-solid fa-right-from-bracket w-5 text-center text-sm"></i>
+          <span>Log Out</span>
+        </a>
+      </div>
+
+    </aside>
+
+    <!-- RIGHT MAIN CONTENT (PAGE CONTENT RENDERS HERE) -->
+    <main class="app-main-content">
+      {% block content %}{% endblock %}
+    </main>
+
+  </div>
+
+  <script src="/static/js/app.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

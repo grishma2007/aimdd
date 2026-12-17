@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Post Job Opening — CareerAI{% endblock %}
+
+{% block content %}
+<div class="space-y-8 max-w-2xl">
+  
+  <!-- Header -->
+  <div>
+    <h1 class="text-3xl font-extrabold text-white font-heading">Publish New Opportunity</h1>
+    <p class="text-slate-400 text-sm mt-1">Post job requirements to immediately match with qualifying candidates across the platform.</p>
+  </div>
+
+  <div class="glass-panel p-8 space-y-6">
+    <form id="form-post-job" onsubmit="handlePostJob(event)" class="space-y-5">
+      <div>
+        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Job Title *</label>
+        <input type="text" id="post-job-title" class="input-glass" placeholder="e.g. Junior Machine Learning Engineer" required>
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Required Skills (Comma-separated) *</label>
+        <input type="text" id="post-job-skills" class="input-glass" placeholder="e.g. Python, SQL, Machine Learning, Pandas" required>
+        <p class="text-[11px] text-slate-500 mt-1">The semantic matching algorithm calculates overlap using these skills.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Minimum Required CGPA</label>
+          <input type="number" id="post-job-cgpa" step="0.1" min="0" max="10" value="7.5" class="input-glass">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Employment Type</label>
+          <select id="post-job-type" class="input-glass bg-slate-900">
+            <option value="Full-time">Full-time</option>
+            <option value="Internship">Internship</option>
+            <option value="Part-time">Part-time</option>
+            <option value="Contract">Contract</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Job Description</label>
+        <textarea id="post-job-desc" rows="4" class="input-glass" placeholder="Describe role responsibilities, growth path, and perks..."></textarea>
+      </div>
+
+      <button type="submit" class="btn-primary-gradient btn-recruiter w-full py-3.5 text-sm font-bold">
+        <span>Publish Job Opening</span>
+        <i class="fa-solid fa-paper-plane text-xs"></i>
+      </button>
+    </form>
+  </div>
+
+</div>
+{% endblock %}

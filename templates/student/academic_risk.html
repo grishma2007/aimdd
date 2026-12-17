@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}Academic Risk Assessment — CareerAI{% endblock %}
+
+{% block content %}
+<div class="space-y-8 max-w-5xl">
+  
+  <!-- Header -->
+  <div>
+    <h1 class="text-3xl font-extrabold text-white font-heading">Academic Risk Assessment</h1>
+    <p class="text-slate-400 text-sm mt-1">Institutional risk classifier modeling dropout risk, attendance factors, and academic trajectory.</p>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    
+    <!-- Input Controls -->
+    <div class="lg:col-span-2 glass-panel p-8 space-y-6">
+      <h3 class="text-lg font-bold text-white font-heading border-b border-slate-800 pb-3">Student Performance Indicators</h3>
+
+      <div class="space-y-5">
+        <div>
+          <div class="flex justify-between text-xs font-semibold text-slate-300 mb-1.5">
+            <span>Attendance Percentage</span>
+            <span id="label-attendance" class="text-indigo-400 font-bold">{{ user.attendance or 82 }}%</span>
+          </div>
+          <input type="range" id="risk-attendance" min="0" max="100" value="{{ user.attendance or 82 }}" oninput="document.getElementById('label-attendance').innerText = this.value + '%'" class="w-full accent-indigo-500">
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs font-semibold text-slate-300 mb-1.5">
+            <span>Internal Assessment Marks (0 - 100)</span>
+            <span id="label-marks" class="text-indigo-400 font-bold">78</span>
+          </div>
+          <input type="range" id="risk-marks" min="0" max="100" value="78" oninput="document.getElementById('label-marks').innerText = this.value" class="w-full accent-indigo-500">
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs font-semibold text-slate-300 mb-1.5">
+            <span>Daily Self-Study Hours</span>
+            <span id="label-hours" class="text-indigo-400 font-bold">4 hrs</span>
+          </div>
+          <input type="range" id="risk-study-hours" min="0" max="16" value="4" oninput="document.getElementById('label-hours').innerText = this.value + ' hrs'" class="w-full accent-indigo-500">
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs font-semibold text-slate-300 mb-1.5">
+            <span>Active Academic Backlogs</span>
+            <span id="label-backlogs" class="text-indigo-400 font-bold">0</span>
+          </div>
+          <input type="range" id="risk-backlogs" min="0" max="10" value="0" oninput="document.getElementById('label-backlogs').innerText = this.value" class="w-full accent-indigo-500">
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs font-semibold text-slate-300 mb-1.5">
+            <span>Current CGPA</span>
+            <span id="label-cgpa" class="text-indigo-400 font-bold">{{ user.cgpa or 8.0 }}</span>
+          </div>
+          <input type="range" id="risk-cgpa" step="0.1" min="0" max="10" value="{{ user.cgpa or 8.0 }}" oninput="document.getElementById('label-cgpa').innerText = this.value" class="w-full accent-indigo-500">
+        </div>
+      </div>
+
+      <button id="btn-run-risk" onclick="runRiskAssessment()" class="btn-primary-gradient px-8 py-3.5 text-sm font-bold">
+        <span>Calculate Academic Risk</span>
+        <i class="fa-solid fa-shield-halved text-xs"></i>
+      </button>
+    </div>
+
+    <!-- Chart & Gauge Result Panel -->
+    <div class="glass-panel p-8 flex flex-col items-center justify-center text-center">
+      <h3 class="text-sm font-semibold text-slate-400 mb-4">Risk Gauge Analysis</h3>
+      <div class="w-48 h-48 relative mb-4">
+        <canvas id="risk-doughnut-chart"></canvas>
+      </div>
+      <div id="risk-result-card" class="space-y-3">
+        <div id="risk-level-badge" class="px-4 py-1.5 rounded-full text-sm font-bold bg-slate-800 text-slate-400">
+          Run calculation to see score
+        </div>
+        <p id="risk-advice-text" class="text-xs text-slate-400 max-w-xs leading-relaxed">
+          Adjust the sliders on the left and click calculate to evaluate your risk status.
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    // Initial run with default values
+    runRiskAssessment();
+  });
+</script>
+{% endblock %}

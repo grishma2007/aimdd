@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Company Profile — CareerAI{% endblock %}
+
+{% block content %}
+<div class="space-y-8 max-w-2xl">
+  
+  <!-- Header -->
+  <div class="flex items-center justify-between">
+    <div>
+      <h1 class="text-3xl font-extrabold text-white font-heading">Recruiter & Company Profile</h1>
+      <p class="text-slate-400 text-sm mt-1">Manage your recruiter credentials, company affiliation, and contact info.</p>
+    </div>
+  </div>
+
+  <div class="glass-panel p-8 space-y-6">
+    <form onsubmit="saveRecruiterProfile(event)" class="space-y-5">
+      <div>
+        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Recruiter Name *</label>
+        <input type="text" id="rec-prof-name" value="{{ user.name or user.full_name or user.recruiter_name or '' }}" class="input-glass" required>
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Company Name *</label>
+        <input type="text" id="rec-prof-company" value="{{ user.company or '' }}" class="input-glass" required>
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Official Work Email *</label>
+        <input type="email" id="rec-prof-email" value="{{ user.email or user.recruiter_email or '' }}" class="input-glass" required>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Phone Number</label>
+          <input type="tel" id="rec-prof-phone" value="{{ user.phone or '' }}" class="input-glass" placeholder="e.g. 9876543210">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Designation / Title</label>
+          <input type="text" id="rec-prof-designation" value="{{ user.designation or 'Senior Recruiter' }}" class="input-glass" placeholder="e.g. Talent Acquisition Lead">
+        </div>
+      </div>
+
+      <button type="submit" class="btn-primary-gradient btn-recruiter w-full py-3.5 text-sm font-bold">
+        <span>Save Company Profile</span>
+        <i class="fa-solid fa-floppy-disk text-xs"></i>
+      </button>
+    </form>
+  </div>
+
+</div>
+{% endblock %}

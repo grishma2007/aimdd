@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Skill Recommendations — CareerAI{% endblock %}
+
+{% block content %}
+<div class="space-y-8 max-w-5xl">
+  
+  <!-- Header -->
+  <div class="flex items-center justify-between">
+    <div>
+      <h1 class="text-3xl font-extrabold text-white font-heading">Apriori Skill Recommendations</h1>
+      <p class="text-slate-400 text-sm mt-1">Discover skills frequently co-occurring in industry job requirements based on association rule mining.</p>
+    </div>
+    <button onclick="fetchSkillRecommendations()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all flex items-center gap-1.5">
+      <i class="fa-solid fa-arrows-rotate"></i> Re-mine Association Rules
+    </button>
+  </div>
+
+  <div class="glass-panel p-8 space-y-6">
+    <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+      <div>
+        <h3 class="text-lg font-bold text-white font-heading">Recommended Skills for Your Profile</h3>
+        <p class="text-xs text-slate-400">Add these complementary skills to boost your AI match score with corporate job postings.</p>
+      </div>
+    </div>
+
+    <!-- Recommendations Grid -->
+    <div id="recommendations-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="p-8 text-center text-slate-400 col-span-2">
+        <i class="fa-solid fa-circle-notch fa-spin text-xl mb-2"></i>
+        <p>Mining association rules with Apriori...</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const skills = {{ (user.skills or [])|tojson }};
+    state.profileSkills = new Set(skills);
+    state.selectedCareerSkills = new Set(skills);
+    fetchSkillRecommendations();
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareerAI — Intelligent Career & Recruitment Platform</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+            body: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Canvas Confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <!-- Custom Dribbble Stylesheet -->
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+  <!-- Ambient Light Blobs -->
+  <div class="ambient-orb ambient-orb-1"></div>
+  <div class="ambient-orb ambient-orb-2"></div>
+  <div class="ambient-orb ambient-orb-3"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container"></div>
+
+  <!-- ========================================================================
+       SCREEN 1: HERO & PORTAL SELECTION (NO SIDEBAR)
+       ======================================================================== -->
+  <div id="view-landing" class="app-view active-view relative z-10 min-h-screen flex flex-col justify-between py-12 px-6 max-w-6xl mx-auto">
+    
+    <!-- Top Header -->
+    <header class="text-center pt-8">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 mb-6">
+        <span class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span>
+        Next-Gen AI Career Ecosystem
+      </div>
+      
+      <div class="flex items-center justify-center gap-3 mb-4">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-600 to-purple-600 flex items-center justify-center text-white shadow-lg shadow-indigo-500/30 text-2xl">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight text-white font-heading">
+          Welcome to <span class="bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400">CareerAI</span>
+        </h1>
+      </div>
+      
+      <p class="text-slate-400 text-lg max-w-2xl mx-auto font-normal">
+        Select your portal to log in or register for AI-powered career paths and recruitment.
+      </p>
+    </header>
+
+    <!-- Two Distinct Role Selection Boxes (Strictly Identical in Size & Height) -->
+    <main class="my-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        
+        <!-- STUDENT CARD -->
+        <div onclick="selectRole('Student')" class="role-selection-card student-card group">
+          <div>
+            <div class="w-16 h-16 rounded-2xl bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center text-3xl mx-auto mb-4 group-hover:scale-110 group-hover:bg-blue-500/20 transition-all duration-300">
+              🎓
+            </div>
+            <h2 class="text-2xl font-bold text-white mb-2 font-heading">Student</h2>
+            <div class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/10 text-blue-300 border border-blue-500/20 mb-4">
+              Login / Register
+            </div>
+            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+              Discover your ideal career path with AI, assess academic trajectory, get skill recommendations, and match with verified jobs.
+            </p>
+          </div>
+
+          <button class="btn-primary-gradient btn-student w-full py-3">
+            <span>Continue as Student</span>
+            <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+          </button>
+        </div>
+
+        <!-- RECRUITER CARD -->
+        <div onclick="selectRole('Recruiter')" class="role-selection-card recruiter-card group">
+          <div>
+            <div class="w-16 h-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center text-3xl mx-auto mb-4 group-hover:scale-110 group-hover:bg-emerald-500/20 transition-all duration-300">
+              💼
+            </div>
+            <h2 class="text-2xl font-bold text-white mb-2 font-heading">Recruiter</h2>
+            <div class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 mb-4">
+              Login / Register
+            </div>
+            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+              Post job opportunities, review applicant pipelines, and evaluate top candidates ranked by semantic AI match scores.
+            </p>
+          </div>
+
+          <button class="btn-primary-gradient btn-recruiter w-full py-3">
+            <span>Continue as Recruiter</span>
+            <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+          </button>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Footer Note -->
+    <footer class="text-center text-xs text-slate-500 pb-4">
+      CareerAI Ecosystem • Voting Classifier Ensemble & Apriori Engine • Flask + SQLite
+    </footer>
+
+  </div>
+
+
+  <!-- ========================================================================
+       SCREEN 2: DEDICATED AUTHENTICATION (LOGIN / REGISTER / RESET)
+       ======================================================================== -->
+  <div id="view-auth" class="app-view relative z-10 min-h-screen py-10 px-6 max-w-xl mx-auto flex flex-col justify-center">
+    
+    <!-- Top Back Navigation -->
+    <div class="mb-6">
+      <button onclick="backToRoleSelection()" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-400 hover:text-white transition-all">
+        <i class="fa-solid fa-arrow-left text-xs"></i> Back to Role Selection
+      </button>
+    </div>
+
+    <!-- Auth Card Panel -->
+    <div class="glass-panel p-8 md:p-10">
+      
+      <!-- Portal Header -->
+      <div class="text-center mb-8">
+        <div id="auth-role-badge" class="mb-3"></div>
+        <h2 id="auth-portal-title" class="text-2xl md:text-3xl font-extrabold text-white font-heading mb-1.5">Sign In & Registration</h2>
+        <p id="auth-portal-desc" class="text-slate-400 text-sm font-normal">Please log in or create an account to proceed.</p>
+      </div>
+
+      <!-- Segmented Tab Switcher (Sign In / Create Account / Reset) -->
+      <div class="tab-switcher mb-8">
+        <button id="tab-btn-login" onclick="setAuthTab('login')" class="tab-btn active auth-tab-btn">
+          <i class="fa-solid fa-arrow-right-to-bracket text-xs"></i> Sign In
+        </button>
+        <button id="tab-btn-register" onclick="setAuthTab('register')" class="tab-btn auth-tab-btn">
+          <i class="fa-solid fa-user-plus text-xs"></i> Register
+        </button>
+        <button id="tab-btn-reset" onclick="setAuthTab('reset')" class="tab-btn auth-tab-btn">
+          <i class="fa-solid fa-key text-xs"></i> Reset
+        </button>
+      </div>
+
+      <!-- Quick Demo Account Autofill Card -->
+      <div id="demo-creds-card" class="bg-slate-800/50 border border-slate-700/60 rounded-xl p-3.5 mb-6 flex items-center justify-between">
+        <div class="text-xs">
+          <span class="font-semibold text-indigo-400">⚡ Demo Creds:</span> 
+          <span id="demo-email" class="font-mono text-slate-300 ml-1"></span> • 
+          <span id="demo-pwd" class="font-mono text-slate-300"></span>
+        </div>
+        <button onclick="autofillDemo()" class="text-xs px-2.5 py-1 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 font-semibold transition-all">
+          Autofill
+        </button>
+      </div>
+
+      <!-- --- FORM 1: LOGIN --- -->
+      <form id="form-login" onsubmit="handleLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Email Address</label>
+          <input type="email" id="login-email" class="input-glass" placeholder="e.g. name@example.com" required>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Password</label>
+          <div class="relative">
+            <input type="password" id="login-password" class="input-glass pr-10" placeholder="Enter your password" required>
+            <i id="login-eye-icon" onclick="togglePassword('login-password', 'login-eye-icon')" class="fa-solid fa-eye absolute right-3.5 top-3.5 text-slate-400 hover:text-white cursor-pointer text-sm"></i>
+          </div>
+        </div>
+
+        <button type="submit" id="login-submit-btn" class="btn-primary-gradient w-full py-3.5 mt-2">
+          <span>Sign In to Portal</span>
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </button>
+      </form>
+
+      <!-- --- FORM 2: REGISTER --- -->
+      <form id="form-register" onsubmit="handleRegister(event)" class="space-y-4 hidden">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Full Name *</label>
+          <input type="text" id="reg-name" class="input-glass" placeholder="e.g. Jane Doe" required>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Email *</label>
+            <input type="email" id="reg-email" class="input-glass" placeholder="jane@example.com" required>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Phone *</label>
+            <input type="tel" id="reg-phone" class="input-glass" placeholder="9876543210" required>
+          </div>
+        </div>
+
+        <!-- Student Dynamic Fields -->
+        <div id="student-reg-fields" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">College / University *</label>
+            <input type="text" id="reg-college" class="input-glass" placeholder="e.g. MIT College">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Course / Degree *</label>
+            <input type="text" id="reg-degree" class="input-glass" placeholder="e.g. B.Tech Computer Science">
+          </div>
+        </div>
+
+        <!-- Recruiter Dynamic Fields -->
+        <div id="recruiter-reg-fields" class="grid grid-cols-1 md:grid-cols-2 gap-3 hidden">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Company Name *</label>
+            <input type="text" id="reg-company" class="input-glass" placeholder="e.g. Google / TechCorp">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Designation *</label>
+            <input type="text" id="reg-designation" class="input-glass" placeholder="e.g. Senior Talent Lead">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Password *</label>
+            <input type="password" id="reg-password" class="input-glass" placeholder="Min 6 characters" required>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Confirm Password *</label>
+            <input type="password" id="reg-confirm-password" class="input-glass" placeholder="Re-enter password" required>
+          </div>
+        </div>
+
+        <button type="submit" id="reg-submit-btn" class="btn-primary-gradient w-full py-3.5 mt-2">
+          <span>Complete Registration</span>
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </button>
+      </form>
+
+      <!-- --- FORM 3: RESET PASSWORD --- -->
+      <form id="form-reset" onsubmit="handleResetPassword(event)" class="space-y-4 hidden">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Registered Email</label>
+          <input type="email" id="reset-email" class="input-glass" placeholder="e.g. name@example.com" required>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Registered Phone Number</label>
+          <input type="tel" id="reset-phone" class="input-glass" placeholder="Enter 10-digit phone number" required>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">New Password</label>
+            <input type="password" id="reset-password" class="input-glass" placeholder="Min 6 chars" required>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Confirm Password</label>
+            <input type="password" id="reset-confirm-password" class="input-glass" placeholder="Re-enter password" required>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary-gradient w-full py-3.5 mt-2">
+          <span>Set New Password</span>
+          <i class="fa-solid fa-key text-xs"></i>
+        </button>
+      </form>
+
+    </div>
+
+  </div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

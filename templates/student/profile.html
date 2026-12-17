@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block title %}Student Profile & Resume AI — CareerAI{% endblock %}
+
+{% block content %}
+<div class="space-y-8 max-w-4xl">
+  
+  <!-- Header -->
+  <div class="flex items-center justify-between">
+    <div>
+      <h1 class="text-3xl font-extrabold text-white font-heading">Student Profile</h1>
+      <p class="text-slate-400 text-sm mt-1">Manage your basic student profile, technical skills, and AI resume parser.</p>
+    </div>
+    <button onclick="saveStudentProfile()" class="btn-primary-gradient px-6 py-2.5 text-xs font-bold">
+      <i class="fa-solid fa-floppy-disk"></i> Save Profile
+    </button>
+  </div>
+
+  <!-- Profile Details Card -->
+  <div class="glass-panel p-8 space-y-6">
+    <h3 class="text-lg font-bold text-white font-heading border-b border-slate-800 pb-3">Basic Student Information</h3>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div>
+        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Full Name</label>
+        <input type="text" id="prof-name" value="{{ user.name or user.full_name or '' }}" class="input-glass">
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Email Address</label>
+        <input type="email" id="prof-email" value="{{ user.email or '' }}" class="input-glass">
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Branch / Specialization</label>
+        <select id="prof-branch" class="input-glass bg-slate-900">
+          {% set cur_b = user.branch or 'Computer Science' %}
+          <option value="Computer Science" {% if cur_b == 'Computer Science' %}selected{% endif %}>Computer Science</option>
+          <option value="IT" {% if cur_b == 'IT' %}selected{% endif %}>IT</option>
+          <option value="Electronics" {% if cur_b == 'Electronics' %}selected{% endif %}>Electronics</option>
+          <option value="Mechanical" {% if cur_b == 'Mechanical' %}selected{% endif %}>Mechanical</option>
+          <option value="Commerce" {% if cur_b == 'Commerce' %}selected{% endif %}>Commerce</option>
+          <option value="Arts" {% if cur_b == 'Arts' %}selected{% endif %}>Arts</option>
+          <option value="BBA" {% if cur_b == 'BBA' %}selected{% endif %}>BBA</option>
+          <option value="Other" {% if cur_b not in ['Computer Science','IT','Electronics','Mechanical','Commerce','Arts','BBA'] %}selected{% endif %}>Other</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Year of Study</label>
+        <select id="prof-year" class="input-glass bg-slate-900">
+          {% set cur_y = user.year or 1 %}
+          <option value="1" {% if cur_y == 1 %}selected{% endif %}>1st Year</option>
+          <option value="2" {% if cur_y == 2 %}selected{% endif %}>2nd Year</option>
+          <option value="3" {% if cur_y == 3 %}selected{% endif %}>3rd Year</option>
+          <option value="4" {% if cur_y == 4 %}selected{% endif %}>4th Year</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Current CGPA (0.0 - 10.0)</label>
+        <input type="number" id="prof-cgpa" step="0.1" min="0" max="10" value="{{ user.cgpa or 8.0 }}" class="input-glass">
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Attendance Percentage (%)</label>
+        <input type="number" id="prof-attendance" min="0" max="100" value="{{ user.attendance or 85 }}" class="input-glass">
+      </div>
+
+      <div class="md:col-span-2">
+        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Career Goal (e.g., Data Scientist)</label>
+        <input type="text" id="prof-goal" value="{{ user.career_goal or '' }}" class="input-glass" placeholder="e.g. Data Scientist / Machine Learning Engineer">
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile Skills Card -->
+  <div class="glass-panel p-8 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+      <div>
+        <h3 class="text-lg font-bold text-white font-heading">Your Profile Skills</h3>
+        <p class="text-xs text-slate-400">These skills feed into AI career prediction and candidate matching.</p>
+      </div>
+    </div>
+
+    <div id="student-profile-skills" class="flex flex-wrap gap-2 p-4 bg-slate-900/50 rounded-xl border border-slate-800 min-h-[90px]"></div>
+
+    <!-- Quick Add Master Skills Selector -->
+    <div class="pt-4 border-t border-slate-800">
+      <label class="block text-xs font-semibold text-slate-300 mb-2">Browse and Click to Add Skills to Profile:</label>
+      <div id="career-skills-selector" class="flex flex-wrap gap-2 max-h-48 overflow-y-auto p-4 bg-slate-900/50 rounded-xl border border-slate-800"></div>
+    </div>
+  </div>
+
+  <!-- AI Resume Parser Card -->
+  <div class="glass-panel p-8 space-y-4">
+    <div class="flex items-center gap-3 border-b border-slate-800 pb-3">
+      <div class="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center text-lg font-bold">
+        <i class="fa-solid fa-file-lines"></i>
+      </div>
+      <div>
+        <h3 class="text-lg font-bold text-white font-heading">AI Resume Skill Extractor</h3>
+        <p class="text-xs text-slate-400">Paste your raw resume text to automatically detect and extract skills.</p>
+      </div>
+    </div>
+
+    <textarea id="resume-text-input" rows="5" class="input-glass" placeholder="Paste your resume sections (e.g. Technical Skills, Projects, Experience)..."></textarea>
+    
+    <button id="btn-extract-resume" onclick="extractResumeSkills()" class="btn-primary-gradient px-6 py-3 text-xs font-bold">
+      <span>Extract Skills from Resume</span>
+      <i class="fa-solid fa-wand-magic-sparkles text-xs"></i>
+    </button>
+  </div>
+
+  <!-- Danger Zone Card -->
+  <div class="glass-panel p-6 border border-rose-900/40 bg-rose-950/10 space-y-2">
+    <h4 class="text-xs font-bold uppercase tracking-wider text-rose-400">Danger Zone</h4>
+    <p class="text-xs text-slate-400">Permanently delete your student profile, skills, and all job applications.</p>
+    <div class="pt-2">
+      <button onclick="deleteStudentProfile()" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-500/20 hover:bg-rose-500/30 text-rose-400 border border-rose-500/30 transition-all">
+        <i class="fa-solid fa-trash-can mr-1"></i> Delete My Profile
+      </button>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    // Sync skills from user session
+    const skills = {{ (user.skills or [])|tojson }};
+    state.profileSkills = new Set(skills);
+    state.selectedCareerSkills = new Set(skills);
+    renderStudentProfileSkills();
+    renderSkillChips();
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareerAI — Intelligent Career & Recruitment Ecosystem</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+            body: ['Inter', 'sans-serif']
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Canvas Confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <!-- Custom Dribbble Stylesheet -->
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+  <!-- Ambient Light Blobs -->
+  <div class="ambient-orb ambient-orb-1"></div>
+  <div class="ambient-orb ambient-orb-2"></div>
+  <div class="ambient-orb ambient-orb-3"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container"></div>
+
+  <!-- ========================================================================
+       VIEW 1: LANDING & PORTAL SELECTION (HERO SCREEN)
+       ======================================================================== -->
+  <div id="view-landing" class="app-view relative z-10 min-h-screen flex flex-col justify-between py-12 px-6 max-w-6xl mx-auto">
+    
+    <!-- Top Header -->
+    <header class="text-center pt-8">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 mb-6">
+        <span class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span>
+        Next-Gen AI Career Ecosystem
+      </div>
+      
+      <div class="flex items-center justify-center gap-3 mb-4">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-600 to-purple-600 flex items-center justify-center text-white shadow-lg shadow-indigo-500/30 text-2xl">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight text-white font-heading">
+          Welcome to <span class="bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400">CareerAI</span>
+        </h1>
+      </div>
+      
+      <p class="text-slate-400 text-lg max-w-2xl mx-auto font-normal">
+        Bridging student academic talent and industry hiring with ensemble machine learning, academic risk models, and semantic job matching.
+      </p>
+    </header>
+
+    <!-- Two Distinct Role Selection Boxes (Guaranteed Equal Size) -->
+    <main class="my-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        
+        <!-- STUDENT CARD -->
+        <div onclick="selectRole('Student')" class="role-selection-card student-card group">
+          <div>
+            <div class="w-16 h-16 rounded-2xl bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center text-3xl mx-auto mb-4 group-hover:scale-110 group-hover:bg-blue-500/20 transition-all duration-300">
+              🎓
+            </div>
+            <h2 class="text-2xl font-bold text-white mb-2 font-heading">Student Portal</h2>
+            <div class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/10 text-blue-300 border border-blue-500/20 mb-4">
+              Login / Register
+            </div>
+            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+              Discover ideal career trajectories using AI voting ensembles, evaluate academic risk trajectory, receive skill recommendations, and match with verified jobs.
+            </p>
+          </div>
+
+          <button class="btn-primary-gradient btn-student w-full py-3">
+            <span>Continue as Student</span>
+            <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+          </button>
+        </div>
+
+        <!-- RECRUITER CARD -->
+        <div onclick="selectRole('Recruiter')" class="role-selection-card recruiter-card group">
+          <div>
+            <div class="w-16 h-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center text-3xl mx-auto mb-4 group-hover:scale-110 group-hover:bg-emerald-500/20 transition-all duration-300">
+              💼
+            </div>
+            <h2 class="text-2xl font-bold text-white mb-2 font-heading">Recruiter Console</h2>
+            <div class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 mb-4">
+              Login / Register
+            </div>
+            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+              Publish targeted job openings, filter candidates by minimum CGPA and technical skill sets, and evaluate applicant pipelines ranked by semantic AI match scores.
+            </p>
+          </div>
+
+          <button class="btn-primary-gradient btn-recruiter w-full py-3">
+            <span>Continue as Recruiter</span>
+            <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+          </button>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Footer Note -->
+    <footer class="text-center text-xs text-slate-500 pb-4">
+      CareerAI Ecosystem • Voting Classifier Ensemble & Apriori Engine • Flask + SQLite
+    </footer>
+
+  </div>
+
+
+  <!-- ========================================================================
+       VIEW 2: DEDICATED AUTHENTICATION SCREEN (LOGIN / REGISTER / RESET)
+       ======================================================================== -->
+  <div id="view-auth" class="app-view relative z-10 min-h-screen py-10 px-6 max-w-xl mx-auto flex flex-col justify-center">
+    
+    <!-- Top Back Navigation -->
+    <div class="mb-6">
+      <button onclick="backToRoleSelection()" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-400 hover:text-white transition-all">
+        <i class="fa-solid fa-arrow-left text-xs"></i> Back to Role Selection
+      </button>
+    </div>
+
+    <!-- Auth Card Panel -->
+    <div class="glass-panel p-8 md:p-10">
+      
+      <!-- Portal Header -->
+      <div class="text-center mb-8">
+        <div id="auth-role-badge" class="mb-3"></div>
+        <h2 id="auth-portal-title" class="text-2xl md:text-3xl font-extrabold text-white font-heading mb-1.5">Sign In & Registration</h2>
+        <p id="auth-portal-desc" class="text-slate-400 text-sm font-normal">Please log in or create an account to proceed.</p>
+      </div>
+
+      <!-- Segmented Tab Switcher (Sign In / Create Account / Reset) -->
+      <div class="tab-switcher mb-8">
+        <button id="tab-btn-login" onclick="setAuthTab('login')" class="tab-btn active auth-tab-btn">
+          <i class="fa-solid fa-arrow-right-to-bracket text-xs"></i> Sign In
+        </button>
+        <button id="tab-btn-register" onclick="setAuthTab('register')" class="tab-btn auth-tab-btn">
+          <i class="fa-solid fa-user-plus text-xs"></i> Register
+        </button>
+        <button id="tab-btn-reset" onclick="setAuthTab('reset')" class="tab-btn auth-tab-btn">
+          <i class="fa-solid fa-key text-xs"></i> Reset
+        </button>
+      </div>
+
+      <!-- Quick Demo Account Autofill Card -->
+      <div id="demo-creds-card" class="bg-slate-800/50 border border-slate-700/60 rounded-xl p-3.5 mb-6 flex items-center justify-between">
+        <div class="text-xs">
+          <span class="font-semibold text-indigo-400">⚡ Demo Creds:</span> 
+          <span id="demo-email" class="font-mono text-slate-300 ml-1"></span> • 
+          <span id="demo-pwd" class="font-mono text-slate-300"></span>
+        </div>
+        <button onclick="autofillDemo()" class="text-xs px-2.5 py-1 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 font-semibold transition-all">
+          Autofill
+        </button>
+      </div>
+
+      <!-- --- FORM 1: LOGIN --- -->
+      <form id="form-login" onsubmit="handleLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Email Address</label>
+          <input type="email" id="login-email" class="input-glass" placeholder="e.g. name@example.com" required>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Password</label>
+          <div class="relative">
+            <input type="password" id="login-password" class="input-glass pr-10" placeholder="Enter your password" required>
+            <i id="login-eye-icon" onclick="togglePassword('login-password', 'login-eye-icon')" class="fa-solid fa-eye absolute right-3.5 top-3.5 text-slate-400 hover:text-white cursor-pointer text-sm"></i>
+          </div>
+        </div>
+
+        <button type="submit" id="login-submit-btn" class="btn-primary-gradient w-full py-3.5 mt-2">
+          <span>Sign In to Portal</span>
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </button>
+      </form>
+
+      <!-- --- FORM 2: REGISTER --- -->
+      <form id="form-register" onsubmit="handleRegister(event)" class="space-y-4 hidden">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Full Name *</label>
+          <input type="text" id="reg-name" class="input-glass" placeholder="e.g. Jane Doe" required>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Email *</label>
+            <input type="email" id="reg-email" class="input-glass" placeholder="jane@example.com" required>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Phone *</label>
+            <input type="tel" id="reg-phone" class="input-glass" placeholder="9876543210" required>
+          </div>
+        </div>
+
+        <!-- Student Dynamic Fields -->
+        <div id="student-reg-fields" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">College / University *</label>
+            <input type="text" id="reg-college" class="input-glass" placeholder="e.g. MIT College">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Course / Degree *</label>
+            <input type="text" id="reg-degree" class="input-glass" placeholder="e.g. B.Tech Computer Science">
+          </div>
+        </div>
+
+        <!-- Recruiter Dynamic Fields -->
+        <div id="recruiter-reg-fields" class="grid grid-cols-1 md:grid-cols-2 gap-3 hidden">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Company Name *</label>
+            <input type="text" id="reg-company" class="input-glass" placeholder="e.g. Google / TechCorp">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Designation *</label>
+            <input type="text" id="reg-designation" class="input-glass" placeholder="e.g. Senior Talent Lead">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Password *</label>
+            <input type="password" id="reg-password" class="input-glass" placeholder="Min 6 characters" required>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Confirm Password *</label>
+            <input type="password" id="reg-confirm-password" class="input-glass" placeholder="Re-enter password" required>
+          </div>
+        </div>
+
+        <button type="submit" id="reg-submit-btn" class="btn-primary-gradient w-full py-3.5 mt-2">
+          <span>Complete Registration</span>
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </button>
+      </form>
+
+      <!-- --- FORM 3: RESET PASSWORD --- -->
+      <form id="form-reset" onsubmit="handleResetPassword(event)" class="space-y-4 hidden">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Registered Email</label>
+          <input type="email" id="reset-email" class="input-glass" placeholder="e.g. name@example.com" required>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Registered Phone Number</label>
+          <input type="tel" id="reset-phone" class="input-glass" placeholder="Enter 10-digit phone number" required>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">New Password</label>
+            <input type="password" id="reset-password" class="input-glass" placeholder="Min 6 chars" required>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Confirm Password</label>
+            <input type="password" id="reset-confirm-password" class="input-glass" placeholder="Re-enter password" required>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary-gradient w-full py-3.5 mt-2">
+          <span>Set New Password</span>
+          <i class="fa-solid fa-key text-xs"></i>
+        </button>
+      </form>
+
+    </div>
+
+  </div>
+
+
+  <!-- ========================================================================
+       VIEW 3: STUDENT WORKSPACE (DASHBOARD + ALL ML SUITE + PROFILE)
+       ======================================================================== -->
+  <div id="view-student" class="app-view relative z-10 min-h-screen flex flex-col">
+    
+    <!-- Top Navigation Bar -->
+    <nav class="border-b border-slate-800/80 bg-slate-950/70 backdrop-blur-xl sticky top-0 z-50 px-6 py-3.5">
+      <div class="max-w-7xl mx-auto flex items-center justify-between">
+        
+        <!-- Brand -->
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white text-lg">
+            🎓
+          </div>
+          <div>
+            <span class="font-extrabold text-white text-lg font-heading">CareerAI</span>
+            <span class="text-xs text-blue-400 font-semibold ml-1.5 bg-blue-500/10 px-2 py-0.5 rounded-full border border-blue-500/20">Student</span>
+          </div>
+        </div>
+
+        <!-- Student Profile Card & Logout -->
+        <div class="flex items-center gap-4">
+          <div class="hidden sm:flex items-center gap-3 bg-slate-900/60 border border-slate-800 px-3.5 py-1.5 rounded-xl">
+            <div class="w-7 h-7 rounded-full bg-blue-500/20 text-blue-300 flex items-center justify-center font-bold text-xs">
+              <i class="fa-solid fa-user"></i>
+            </div>
+            <div>
+              <div id="student-header-name" class="text-xs font-bold text-slate-200">Student</div>
+              <div id="student-header-email" class="text-[10px] text-slate-400">student@example.com</div>
+            </div>
+            <span id="student-header-cgpa" class="ml-2 text-xs font-bold bg-blue-500/20 text-blue-400 px-2 py-0.5 rounded">CGPA: 8.0</span>
+          </div>
+
+          <button onclick="handleLogout()" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/20 transition-all flex items-center gap-1.5">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Log Out</span>
+          </button>
+        </div>
+
+      </div>
+    </nav>
+
+    <!-- Student Sub-Nav Pill Tabs -->
+    <div class="border-b border-slate-800/80 bg-slate-900/40 px-6 py-2">
+      <div class="max-w-7xl mx-auto flex items-center gap-2 overflow-x-auto pb-1">
+        <button id="nav-stu-tab-overview" onclick="switchStudentTab('stu-tab-overview')" class="nav-link student-nav-btn active">
+          <i class="fa-solid fa-chart-pie text-xs"></i> Overview
+        </button>
+        <button id="nav-stu-tab-career" onclick="switchStudentTab('stu-tab-career')" class="nav-link student-nav-btn">
+          <i class="fa-solid fa-wand-magic-sparkles text-xs"></i> Career Prediction
+        </button>
+        <button id="nav-stu-tab-risk" onclick="switchStudentTab('stu-tab-risk')" class="nav-link student-nav-btn">
+          <i class="fa-solid fa-shield-halved text-xs"></i> Academic Risk
+        </button>
+        <button id="nav-stu-tab-recommendations" onclick="switchStudentTab('stu-tab-recommendations')" class="nav-link student-nav-btn">
+          <i class="fa-solid fa-lightbulb text-xs"></i> Recommendations
+        </button>
+        <button id="nav-stu-tab-jobs" onclick="switchStudentTab('stu-tab-jobs')" class="nav-link student-nav-btn">
+          <i class="fa-solid fa-briefcase text-xs"></i> Job Matches
+        </button>
+        <button id="nav-stu-tab-profile" onclick="switchStudentTab('stu-tab-profile')" class="nav-link student-nav-btn">
+          <i class="fa-solid fa-id-card text-xs"></i> Full Profile & Resume
+        </button>
+      </div>
+    </div>
+
+    <!-- Student Tab Content Container -->
+    <main class="max-w-7xl mx-auto w-full p-6 flex-1">
+      
+      <!-- TAB 1: OVERVIEW -->
+      <section id="stu-tab-overview" class="student-tab-content space-y-6">
+        
+        <!-- Metric Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="glass-panel p-5">
+            <div class="text-xs text-slate-400 font-semibold mb-1">Cumulative CGPA</div>
+            <div id="stu-metric-cgpa" class="text-3xl font-extrabold text-white font-heading">8.0</div>
+            <div class="text-[11px] text-blue-400 mt-2"><i class="fa-solid fa-arrow-trend-up"></i> Academic Trajectory</div>
+          </div>
+          <div class="glass-panel p-5">
+            <div class="text-xs text-slate-400 font-semibold mb-1">Attendance Rate</div>
+            <div id="stu-metric-attendance" class="text-3xl font-extrabold text-emerald-400 font-heading">85%</div>
+            <div class="text-[11px] text-emerald-400 mt-2"><i class="fa-solid fa-check-double"></i> Healthy Level</div>
+          </div>
+          <div class="glass-panel p-5">
+            <div class="text-xs text-slate-400 font-semibold mb-1">Registered Skills</div>
+            <div id="stu-metric-skills-count" class="text-3xl font-extrabold text-purple-400 font-heading">0</div>
+            <div class="text-[11px] text-purple-400 mt-2">Active Technical Tags</div>
+          </div>
+          <div class="glass-panel p-5">
+            <div class="text-xs text-slate-400 font-semibold mb-1">Student ID</div>
+            <div id="stu-metric-id" class="text-2xl font-bold text-indigo-300 font-heading">#1</div>
+            <div class="text-[11px] text-indigo-400 mt-2">Verified Academic Record</div>
+          </div>
+        </div>
+
+        <!-- Quick Action Hero Banner -->
+        <div class="glass-panel p-8 bg-gradient-to-r from-blue-900/30 via-indigo-900/20 to-purple-900/30 border border-blue-500/20 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="space-y-2">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/20 text-blue-300 border border-blue-500/30">
+              ⚡ AI Career Intelligence
+            </div>
+            <h2 class="text-2xl font-bold text-white font-heading">Ready to forecast your ideal career path?</h2>
+            <p class="text-slate-300 text-sm max-w-xl">
+              Our Voting Classifier examines your skills and CGPA against 10 modern tech profiles to calculate your highest probability role.
+            </p>
+          </div>
+          <button onclick="switchStudentTab('stu-tab-career')" class="btn-primary-gradient whitespace-nowrap px-6 py-3">
+            <span>Launch Career Predictor</span>
+            <i class="fa-solid fa-wand-magic-sparkles text-xs"></i>
+          </button>
+        </div>
+
+      </section>
+
+      <!-- TAB 2: CAREER PREDICTION -->
+      <section id="stu-tab-career" class="student-tab-content space-y-6 hidden">
+        <div class="glass-panel p-8">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <h2 class="text-2xl font-bold text-white font-heading">AI Career Path Predictor</h2>
+              <p class="text-slate-400 text-sm">Select your current skills and enter your CGPA to run the Voting Classifier ensemble.</p>
+            </div>
+            <span id="selected-skills-count" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+              0 Selected
+            </span>
+          </div>
+
+          <!-- Skills Selection Matrix -->
+          <div class="mb-6">
+            <label class="block text-xs font-semibold text-slate-300 mb-2">Select Your Technical & Domain Skills:</label>
+            <div id="career-skills-selector" class="flex flex-wrap gap-2 max-h-60 overflow-y-auto p-4 bg-slate-900/50 rounded-xl border border-slate-800"></div>
+          </div>
+
+          <!-- CGPA Input -->
+          <div class="max-w-xs mb-6">
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Current CGPA (0.0 - 10.0)</label>
+            <input type="number" id="career-input-cgpa" step="0.1" min="0" max="10" value="8.0" class="input-glass">
+          </div>
+
+          <button id="btn-run-career" onclick="runCareerPrediction()" class="btn-primary-gradient px-8 py-3.5">
+            <span>Run AI Career Prediction</span>
+            <i class="fa-solid fa-wand-magic-sparkles text-xs"></i>
+          </button>
+
+          <!-- Result Card & Chart -->
+          <div id="career-result-card" class="mt-8 p-6 rounded-2xl bg-gradient-to-r from-indigo-900/40 via-purple-900/30 to-slate-900 border border-indigo-500/40 hidden space-y-6">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+              <div>
+                <span class="text-xs uppercase tracking-wider font-bold text-indigo-400">Predicted Career Match</span>
+                <h3 id="career-result-role" class="text-3xl font-extrabold text-white font-heading mt-1">Data Scientist</h3>
+                <p class="text-slate-300 text-sm mt-2">Determined by Soft-Voting ensemble combining Random Forest, Logistic Regression, and MLP.</p>
+              </div>
+              <button id="btn-go-recommendations" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition-all shadow-lg shadow-indigo-500/30 whitespace-nowrap">
+                View Missing Skills for this Role →
+              </button>
+            </div>
+
+            <!-- Role Probability Bar Chart -->
+            <div class="bg-slate-950/60 p-5 rounded-xl border border-slate-800">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Model Confidence Profile Across Tech Domains</h4>
+              <div class="h-60 w-full relative">
+                <canvas id="career-confidence-chart"></canvas>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- TAB 3: ACADEMIC RISK ASSESSMENT -->
+      <section id="stu-tab-risk" class="student-tab-content space-y-6 hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          
+          <!-- Input Controls -->
+          <div class="lg:col-span-2 glass-panel p-8 space-y-5">
+            <div>
+              <h2 class="text-2xl font-bold text-white font-heading">Academic Risk Assessment</h2>
+              <p class="text-slate-400 text-sm">Calculate dropout or academic risk level based on institutional indicators.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div>
+                <div class="flex justify-between text-xs font-semibold text-slate-300 mb-1.5">
+                  <span>Attendance Percentage</span>
+                  <span id="label-attendance" class="text-indigo-400 font-bold">82%</span>
+                </div>
+                <input type="range" id="risk-attendance" min="0" max="100" value="82" oninput="document.getElementById('label-attendance').innerText = this.value + '%'" class="w-full accent-indigo-500">
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-semibold text-slate-300 mb-1.5">
+                  <span>Internal Assessment Marks</span>
+                  <span id="label-marks" class="text-indigo-400 font-bold">78</span>
+                </div>
+                <input type="range" id="risk-marks" min="0" max="100" value="78" oninput="document.getElementById('label-marks').innerText = this.value" class="w-full accent-indigo-500">
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-semibold text-slate-300 mb-1.5">
+                  <span>Daily Self-Study Hours</span>
+                  <span id="label-hours" class="text-indigo-400 font-bold">4 hrs</span>
+                </div>
+                <input type="range" id="risk-study-hours" min="0" max="16" value="4" oninput="document.getElementById('label-hours').innerText = this.value + ' hrs'" class="w-full accent-indigo-500">
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-semibold text-slate-300 mb-1.5">
+                  <span>Active Academic Backlogs</span>
+                  <span id="label-backlogs" class="text-indigo-400 font-bold">0</span>
+                </div>
+                <input type="range" id="risk-backlogs" min="0" max="10" value="0" oninput="document.getElementById('label-backlogs').innerText = this.value" class="w-full accent-indigo-500">
+              </div>
+
+              <div class="md:col-span-2">
+                <div class="flex justify-between text-xs font-semibold text-slate-300 mb-1.5">
+                  <span>Current CGPA</span>
+                  <span id="label-cgpa" class="text-indigo-400 font-bold">8.0</span>
+                </div>
+                <input type="range" id="risk-cgpa" step="0.1" min="0" max="10" value="8.0" oninput="document.getElementById('label-cgpa').innerText = this.value" class="w-full accent-indigo-500">
+              </div>
+            </div>
+
+            <button id="btn-run-risk" onclick="runRiskAssessment()" class="btn-primary-gradient px-8 py-3.5">
+              <span>Calculate Academic Risk</span>
+              <i class="fa-solid fa-shield-halved text-xs"></i>
+            </button>
+          </div>
+
+          <!-- Chart & Results Panel -->
+          <div class="glass-panel p-8 flex flex-col items-center justify-center text-center">
+            <h3 class="text-sm font-semibold text-slate-400 mb-4">Risk Gauge Analysis</h3>
+            <div class="w-48 h-48 relative mb-4">
+              <canvas id="risk-doughnut-chart"></canvas>
+            </div>
+            <div id="risk-result-card" class="hidden space-y-3">
+              <div id="risk-level-badge"></div>
+              <p id="risk-advice-text" class="text-xs text-slate-400 max-w-xs leading-relaxed"></p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- TAB 4: APRIORI SKILL RECOMMENDATIONS -->
+      <section id="stu-tab-recommendations" class="student-tab-content space-y-6 hidden">
+        <div class="glass-panel p-8">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <h2 class="text-2xl font-bold text-white font-heading">Apriori Skill Recommendations</h2>
+              <p class="text-slate-400 text-sm">Skills frequently required together with your current competencies based on market association mining.</p>
+            </div>
+            <button onclick="fetchSkillRecommendations()" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all flex items-center gap-1.5">
+              <i class="fa-solid fa-arrows-rotate"></i> Re-mine Rules
+            </button>
+          </div>
+
+          <div id="recommendations-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: JOB MATCHES -->
+      <section id="stu-tab-jobs" class="student-tab-content space-y-6 hidden">
+        <div class="glass-panel p-8">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <h2 class="text-2xl font-bold text-white font-heading">Verified Job Matches</h2>
+              <p class="text-slate-400 text-sm">Positions posted by corporate partners ranked by semantic skill match score.</p>
+            </div>
+            <button onclick="loadJobMatches()" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all flex items-center gap-1.5">
+              <i class="fa-solid fa-arrows-rotate"></i> Refresh Openings
+            </button>
+          </div>
+
+          <div id="jobs-match-container" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        </div>
+      </section>
+
+      <!-- TAB 6: FULL PROFILE EDITOR & RESUME AI PARSER -->
+      <section id="stu-tab-profile" class="student-tab-content space-y-6 hidden">
+        
+        <!-- Editable Profile Details (Pages 1 & Resume Parser) -->
+        <div class="glass-panel p-8 space-y-6">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+            <div>
+              <h2 class="text-2xl font-bold text-white font-heading">Student Profile Details</h2>
+              <p class="text-slate-400 text-sm">Update your academic credentials, graduation branch, and career goals.</p>
+            </div>
+            <button onclick="saveStudentProfile()" class="btn-primary-gradient px-6 py-2.5 text-xs font-bold">
+              <i class="fa-solid fa-floppy-disk"></i> Save Profile
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Full Name</label>
+              <input type="text" id="prof-name" class="input-glass">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Email Address</label>
+              <input type="email" id="prof-email" class="input-glass">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Branch of Study</label>
+              <select id="prof-branch" class="input-glass bg-slate-900">
+                <option value="Computer Science">Computer Science</option>
+                <option value="IT">IT</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Mechanical">Mechanical</option>
+                <option value="Commerce">Commerce</option>
+                <option value="Arts">Arts</option>
+                <option value="BBA">BBA</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Year of Study</label>
+              <select id="prof-year" class="input-glass bg-slate-900">
+                <option value="1">1st Year</option>
+                <option value="2">2nd Year</option>
+                <option value="3">3rd Year</option>
+                <option value="4">4th Year</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">CGPA (0 - 10)</label>
+              <input type="number" id="prof-cgpa" step="0.1" min="0" max="10" class="input-glass">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Attendance (%)</label>
+              <input type="number" id="prof-attendance" min="0" max="100" class="input-glass">
+            </div>
+            <div class="md:col-span-3">
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Target Career Goal (e.g. Data Scientist / ML Engineer)</label>
+              <input type="text" id="prof-goal" class="input-glass" placeholder="e.g. Senior Machine Learning Engineer">
+            </div>
+          </div>
+
+          <!-- Current Profile Skills -->
+          <div class="border-t border-slate-800 pt-6">
+            <h3 class="text-sm font-bold text-white mb-2">Registered Profile Skills</h3>
+            <p class="text-xs text-slate-400 mb-3">These skills directly drive candidate ranking and Apriori recommendation models.</p>
+            <div id="student-profile-skills" class="flex flex-wrap gap-2 p-4 bg-slate-900/50 rounded-xl border border-slate-800 min-h-[90px]"></div>
+          </div>
+
+          <!-- Resume Parser AI -->
+          <div class="border-t border-slate-800 pt-6">
+            <div class="flex items-center gap-2 mb-3">
+              <div class="w-7 h-7 rounded-lg bg-purple-500/20 text-purple-400 flex items-center justify-center text-xs font-bold">
+                <i class="fa-solid fa-file-lines"></i>
+              </div>
+              <h3 class="text-sm font-bold text-white">AI Resume Skill Extractor</h3>
+            </div>
+            <textarea id="resume-text-input" rows="4" class="input-glass mb-3" placeholder="Paste resume sections (Experience, Projects, Technical Skills)..."></textarea>
+            <button id="btn-extract-resume" onclick="extractResumeSkills()" class="btn-primary-gradient py-2.5 px-5 text-xs font-bold">
+              <span>Extract Skills from Resume</span>
+              <i class="fa-solid fa-wand-magic-sparkles text-xs"></i>
+            </button>
+          </div>
+
+          <!-- Danger Zone: Delete Profile -->
+          <div class="border-t border-rose-900/50 pt-6 mt-6">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-rose-400 mb-1">Danger Zone</h4>
+            <p class="text-xs text-slate-400 mb-3">Permanently delete your student profile, skills, and submitted job applications from the platform.</p>
+            <button onclick="deleteStudentProfile()" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-500/20 text-rose-400 hover:bg-rose-500/30 border border-rose-500/30 transition-all">
+              <i class="fa-solid fa-trash-can mr-1"></i> Delete My Profile
+            </button>
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+
+  <!-- ========================================================================
+       VIEW 4: RECRUITER WORKSPACE (CONSOLE + POST JOB + RANKING + PROFILE)
+       ======================================================================== -->
+  <div id="view-recruiter" class="app-view relative z-10 min-h-screen flex flex-col">
+    
+    <!-- Top Navigation Bar -->
+    <nav class="border-b border-slate-800/80 bg-slate-950/70 backdrop-blur-xl sticky top-0 z-50 px-6 py-3.5">
+      <div class="max-w-7xl mx-auto flex items-center justify-between">
+        
+        <!-- Brand -->
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-600 flex items-center justify-center text-white text-lg">
+            💼
+          </div>
+          <div>
+            <span class="font-extrabold text-white text-lg font-heading">CareerAI</span>
+            <span class="text-xs text-emerald-400 font-semibold ml-1.5 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">Recruiter</span>
+          </div>
+        </div>
+
+        <!-- Recruiter Profile Card & Logout -->
+        <div class="flex items-center gap-4">
+          <div class="hidden sm:flex items-center gap-3 bg-slate-900/60 border border-slate-800 px-3.5 py-1.5 rounded-xl">
+            <div class="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center font-bold text-xs">
+              <i class="fa-solid fa-building"></i>
+            </div>
+            <div>
+              <div id="recruiter-header-name" class="text-xs font-bold text-slate-200">Recruiter</div>
+              <div id="recruiter-header-company" class="text-[10px] text-slate-400">Tech Corp</div>
+            </div>
+          </div>
+
+          <button onclick="handleLogout()" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/20 transition-all flex items-center gap-1.5">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Log Out</span>
+          </button>
+        </div>
+
+      </div>
+    </nav>
+
+    <!-- Recruiter Sub-Nav -->
+    <div class="border-b border-slate-800/80 bg-slate-900/40 px-6 py-2">
+      <div class="max-w-7xl mx-auto flex items-center gap-2 overflow-x-auto pb-1">
+        <button id="nav-rec-tab-overview" onclick="switchRecruiterTab('rec-tab-overview')" class="nav-link recruiter-nav-btn active">
+          <i class="fa-solid fa-list-check text-xs"></i> Posted Jobs
+        </button>
+        <button id="nav-rec-tab-post" onclick="switchRecruiterTab('rec-tab-post')" class="nav-link recruiter-nav-btn">
+          <i class="fa-solid fa-plus-circle text-xs"></i> Post New Job
+        </button>
+        <button id="nav-rec-tab-candidates" onclick="switchRecruiterTab('rec-tab-candidates')" class="nav-link recruiter-nav-btn">
+          <i class="fa-solid fa-trophy text-xs"></i> AI Candidate Ranking
+        </button>
+        <button id="nav-rec-tab-profile" onclick="switchRecruiterTab('rec-tab-profile')" class="nav-link recruiter-nav-btn">
+          <i class="fa-solid fa-building-user text-xs"></i> Company Profile
+        </button>
+      </div>
+    </div>
+
+    <!-- Recruiter Content -->
+    <main class="max-w-7xl mx-auto w-full p-6 flex-1">
+      
+      <!-- TAB 1: OVERVIEW & POSTED JOBS -->
+      <section id="rec-tab-overview" class="recruiter-tab-content space-y-6">
+        
+        <!-- Metrics -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+          <div class="glass-panel p-5">
+            <div class="text-xs text-slate-400 font-semibold mb-1">Active Job Postings</div>
+            <div id="rec-metric-jobs-count" class="text-3xl font-extrabold text-emerald-400 font-heading">0</div>
+            <div class="text-[11px] text-emerald-400 mt-2">Live on Platform</div>
+          </div>
+          <div class="glass-panel p-5">
+            <div class="text-xs text-slate-400 font-semibold mb-1">Recruiter ID</div>
+            <div id="rec-metric-id" class="text-3xl font-extrabold text-indigo-300 font-heading">#1</div>
+            <div class="text-[11px] text-indigo-400 mt-2">Verified Partner</div>
+          </div>
+          <div class="glass-panel p-5">
+            <div class="text-xs text-slate-400 font-semibold mb-1">Ranking Algorithm</div>
+            <div class="text-xl font-bold text-white font-heading">TF-IDF Vectorized</div>
+            <div class="text-[11px] text-indigo-400 mt-2">Cosine Similarity Match</div>
+          </div>
+        </div>
+
+        <!-- Jobs Table -->
+        <div class="glass-panel p-8">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <h2 class="text-2xl font-bold text-white font-heading">Your Active Job Postings</h2>
+              <p class="text-slate-400 text-sm">Positions open for candidate applications and semantic evaluation.</p>
+            </div>
+            <button onclick="switchRecruiterTab('rec-tab-post')" class="btn-primary-gradient btn-recruiter text-xs py-2 px-4">
+              + Post New Job
+            </button>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-800 text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                  <th class="py-3 px-4">Title</th>
+                  <th class="py-3 px-4">Type</th>
+                  <th class="py-3 px-4">Min CGPA</th>
+                  <th class="py-3 px-4">Required Skills</th>
+                  <th class="py-3 px-4">Action</th>
+                </tr>
+              </thead>
+              <tbody id="recruiter-jobs-table"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- TAB 2: POST NEW JOB -->
+      <section id="rec-tab-post" class="recruiter-tab-content space-y-6 hidden">
+        <div class="glass-panel p-8 max-w-2xl mx-auto">
+          <h2 class="text-2xl font-bold text-white font-heading mb-1.5">Publish New Opportunity</h2>
+          <p class="text-slate-400 text-sm mb-6">Add job details to immediately match with qualifying candidates across the platform.</p>
+
+          <form id="form-post-job" onsubmit="handlePostJob(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Job Title *</label>
+              <input type="text" id="post-job-title" class="input-glass" placeholder="e.g. Junior Machine Learning Engineer" required>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Required Skills (Comma-separated) *</label>
+              <input type="text" id="post-job-skills" class="input-glass" placeholder="e.g. Python, SQL, Machine Learning, Pandas" required>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Minimum Required CGPA</label>
+                <input type="number" id="post-job-cgpa" step="0.1" min="0" max="10" value="7.5" class="input-glass">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Employment Type</label>
+                <select id="post-job-type" class="input-glass bg-slate-900">
+                  <option value="Full-time">Full-time</option>
+                  <option value="Internship">Internship</option>
+                  <option value="Part-time">Part-time</option>
+                  <option value="Contract">Contract</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Job Description</label>
+              <textarea id="post-job-desc" rows="4" class="input-glass" placeholder="Describe role responsibilities, growth path, and perks..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary-gradient btn-recruiter w-full py-3.5">
+              <span>Publish Job Opening</span>
+              <i class="fa-solid fa-paper-plane text-xs"></i>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB 3: CANDIDATE RANKING WITH SHORTLIST / REJECT ACTIONS -->
+      <section id="rec-tab-candidates" class="recruiter-tab-content space-y-6 hidden">
+        <div class="glass-panel p-8">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+            <div>
+              <h2 class="text-2xl font-bold text-white font-heading">AI Candidate Ranking Leaderboard</h2>
+              <p class="text-slate-400 text-sm">Select an active opening to evaluate applicants ranked by Semantic Match Score & CGPA.</p>
+            </div>
+
+            <div class="w-full md:w-72">
+              <select id="candidate-job-select" onchange="loadRankedCandidates()" class="input-glass bg-slate-900 text-xs"></select>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-800 text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                  <th class="py-3 px-4">Rank</th>
+                  <th class="py-3 px-4">Candidate</th>
+                  <th class="py-3 px-4">Email</th>
+                  <th class="py-3 px-4">CGPA</th>
+                  <th class="py-3 px-4">AI Match</th>
+                  <th class="py-3 px-4">Status</th>
+                  <th class="py-3 px-4">Decision</th>
+                </tr>
+              </thead>
+              <tbody id="ranked-candidates-table">
+                <tr><td colspan="7" class="py-6 text-center text-slate-500">Select a job from the dropdown to rank applicants.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: RECRUITER COMPANY PROFILE -->
+      <section id="rec-tab-profile" class="recruiter-tab-content space-y-6 hidden">
+        <div class="glass-panel p-8 max-w-2xl mx-auto space-y-6">
+          <div class="border-b border-slate-800 pb-4">
+            <h2 class="text-2xl font-bold text-white font-heading">Recruiter & Company Profile</h2>
+            <p class="text-slate-400 text-sm">Manage your corporate credentials and contact information.</p>
+          </div>
+
+          <form onsubmit="saveRecruiterProfile(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Recruiter Name *</label>
+              <input type="text" id="rec-prof-name" class="input-glass" required>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Company Name *</label>
+              <input type="text" id="rec-prof-company" class="input-glass" required>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Official Work Email *</label>
+              <input type="email" id="rec-prof-email" class="input-glass" required>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Phone Number</label>
+                <input type="tel" id="rec-prof-phone" class="input-glass">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Designation</label>
+                <input type="text" id="rec-prof-designation" class="input-glass">
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary-gradient btn-recruiter w-full py-3.5">
+              <span>Save Company Profile</span>
+              <i class="fa-solid fa-floppy-disk text-xs"></i>
+            </button>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- Interactive JavaScript App Controller -->
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
